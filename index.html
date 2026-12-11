@@ -424,6 +424,57 @@
       color: var(--link);
     }
 
+    .entry__note {
+      color: var(--ink-faint);
+      font-size: 0.92rem;
+      margin: 3px 0 0;
+    }
+
+    .pub--media {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 0 22px;
+      align-items: start;
+    }
+
+    .pub__media {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      margin-top: 3px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: #ece9e3;
+    }
+
+    a.pub__media:hover {
+      border-color: #c9d9e3;
+    }
+
+    .pub__media > img,
+    .pub__media > video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .pub__media > video {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .pub__media.is-live > video {
+      opacity: 1;
+    }
+
+    .pub__body {
+      min-width: 0;
+    }
+
     @media (max-width: 620px) {
       body {
         font-size: 16px;
@@ -508,6 +559,11 @@
       .plain .dot {
         margin: 0 5px;
       }
+
+      .pub--media {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
     }
   </style>
 </head>
@@ -517,6 +573,7 @@
       <a class="topbar__name" href="#top">Woohyun Song</a>
       <nav class="nav" aria-label="Sections">
         <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#coursework">Coursework</a>
         <a href="#skills">Skills</a>
@@ -556,12 +613,47 @@
       </div>
     </section>
 
+    <section id="experience">
+      <div class="sec-head"><h2>Experience</h2><div class="rule"></div></div>
+      <div class="entry">
+        <div class="entry__date">Dec 2026 &ndash; Present</div>
+        <div class="entry__main">
+          <p class="entry__title">KAIST, Kim Jaechul Graduate School of AI</p>
+          <p class="entry__org">Research Intern, <a href="https://sites.google.com/view/kaistdata">Data Mining Lab</a> (Advisor: <a href="https://kijungs.github.io">Prof.&nbsp;Kijung&nbsp;Shin</a>)</p>
+          <p class="entry__note">KAIST AI Research Internship (KAIRI), Winter 2026 &middot; Machine learning on graphs</p>
+        </div>
+      </div>
+    </section>
+
     <section id="projects">
       <div class="sec-head"><h2>Projects</h2><div class="rule"></div></div>
 
       <div class="yeargrid">
         <div class="yeargrid__year">2026</div>
         <div class="pubs">
+          <article class="pub pub--media">
+            <a class="pub__media" href="assets/gymmouse-poster.pdf" data-video="assets/projects/gymmouse-loop.mp4" aria-label="GymMouse poster (PDF)">
+              <img src="assets/projects/gymmouse-thumb.jpg" width="800" height="450" loading="lazy" alt="GymMouse cover art by the project team: a cartoon mouse and bear trading punches in a gym">
+              <video muted loop playsinline preload="none" aria-hidden="true"></video>
+            </a>
+            <div class="pub__body">
+              <div class="pub__head">
+                <h3 class="pub__title">GymMouse: Push-up and Squat Battles with On&#8209;Device Pose Tracking</h3>
+                <span class="pub__when">Fall 2026</span>
+              </div>
+              <p class="pub__venue">Course project, Principles and Practices of Software Development (SNU), team of 4 &middot; released on ONE store</p>
+              <ul class="pub__list">
+                <li>An Android game that turns push-ups and squats into 30-second 1v1 battles between animal characters: every counted rep lands a punch, with combos, fever time, and K.O.</li>
+                <li>The phone is the referee. On-device pose estimation applies the same checks to every rep (depth, knee contact, phone movement), and a report after each battle breaks down depth, accuracy, and stamina.</li>
+                <li>My part: led the app's visual and UI design across all screens, and built the entire arcade mode: 24 solo stages of push-ups, squats, high planks, and chair holds, with star goals and boss fights.</li>
+              </ul>
+              <div class="links">
+                <a href="assets/gymmouse-poster.pdf">Poster (PDF)</a>
+                <span class="sep">/</span>
+                <a href="https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/main/demo-videos/iteration-5-demo-video.mp4">Demo video</a>
+              </div>
+            </div>
+          </article>
           <article class="pub">
             <div class="pub__head">
               <h3 class="pub__title">Foundation Models for Tabular Data: From Trees to TFMs, and on to Causal Effects</h3>
@@ -586,7 +678,6 @@
             <p class="pub__venue">STATIZ KBO AI Prediction Competition, team of 3</p>
             <ul class="pub__list">
               <li>Designed game-level features from baseball statistics based on prior studies (e.g., FIP, Pythagorean win percentage, bullpen fatigue), and proposed a random forest + logistic regression ensemble.</li>
-              <li>Made a dashboard that let all teammates check input features and predictions from anywhere; used it to find and fix edge-case errors in the first model.</li>
             </ul>
             <div class="star">Selected as an outstanding submission in the Hidden Extra Challenge of Computer Programming (SNU, Spring 2026), an extra-credit assignment on solving real-world problems with LLMs.</div>
           </article>
@@ -661,8 +752,34 @@
   </main>
 
   <footer>
-    <span>&copy; 2026 Woohyun Song &middot; Last updated November 2026</span>
+    <span>&copy; 2026 Woohyun Song &middot; Last updated December 2026</span>
     <span><a href="mailto:g1fted13@snu.ac.kr">g1fted13@snu.ac.kr</a> / <a href="#top">Back to top</a></span>
   </footer>
+  <script>
+    (function () {
+      var boxes = document.querySelectorAll('.pub__media[data-video]');
+      if (!boxes.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var watcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var video = entry.target.querySelector('video');
+          if (!video) return;
+          if (entry.isIntersecting) {
+            if (!video.getAttribute('src')) video.setAttribute('src', entry.target.getAttribute('data-video'));
+            var started = video.play();
+            if (started && started.catch) started.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.4 });
+      Array.prototype.forEach.call(boxes, function (box) {
+        var video = box.querySelector('video');
+        video.muted = true;
+        video.addEventListener('playing', function () { box.classList.add('is-live'); });
+        watcher.observe(box);
+      });
+    })();
+  </script>
 </body>
 </html>
